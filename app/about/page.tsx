@@ -269,7 +269,6 @@ export const About = () => {
         {/* ── CAREER MILESTONES & CREDENTIALS ── */}
         <ExperienceTimeline
           eyebrow="Career · Milestones"
-          includeEducation
           standalone
         />
 
