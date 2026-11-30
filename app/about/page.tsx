@@ -12,6 +12,7 @@ import {
   FiGlobe,
   FiPhone,
 } from "react-icons/fi";
+import { ExperienceTimeline } from "@/components/ExperienceTimeline";
 
 // ── What I Offer to Businesses (Solo Agency Model)
 type AgencyService = { icon: React.ReactNode; title: string; subtitle: string; desc: string; deliverables: string[] };
@@ -67,35 +68,7 @@ const AGENCY_ADVANTAGES: AgencyAdvantage[] = [
   },
 ];
 
-// ── Milestones Timeline
-type Milestone = { year: string; role: string; company: string; companyUrl?: string; summary: string };
-const MILESTONES: Milestone[] = [
-  {
-    year: "Nov 2026 – Present",
-    role: "Full Stack Engineer",
-    company: "Nanorabbit Technology",
-    companyUrl: "https://nanorabbit.in/",
-    summary: "Building a 3D book e-commerce platform (Supabase auth), luxury e-commerce (ODI Studio with Razorpay & Delhivery logistics), maritime intelligence (ShipOnEarth with Mapbox GL & live AIS data), stock trading (BharatBullz), and a news publishing platform with editorial dashboards.",
-  },
-  {
-    year: "Apr 2026 – Oct 2026",
-    role: "Full Stack Developer",
-    company: "Oceaniek Technology",
-    summary: "Developed an OTT streaming platform (Oceaniek Stream) with adaptive video transcoding on AWS (S3, EC2), built a meditation & healing booking platform (The Healing Groove), and contributed to backend services, third-party API integrations, and production infrastructure.",
-  },
-  {
-    year: "Sep 2023 – Mar 2026",
-    role: "Full Stack Developer",
-    company: "Alphanumeric Ideas Pvt. Ltd.",
-    summary: "Grew from Web Developer Intern to Full Stack Developer. Shipped 8 production releases (60% task success uplift), built AI video automation (100+ daily requests, Ollama), GAQL Google Ads analytics dashboards, Shopify Admin API automation, and cut cloud costs by 80% for a 350+ daily lead platform.",
-  },
-  {
-    year: "July 2020 – May 2024",
-    role: "B.Tech in Computer Science & Engineering",
-    company: "Shaheed Bhagat Singh State Technical Campus (CGPA: 7.84)",
-    summary: "Strong computer science fundamentals, data structures, algorithms, and distributed systems architecture.",
-  },
-];
+// ── Milestones are rendered via shared <ExperienceTimeline />
 
 export const About = () => {
   return (
@@ -294,50 +267,11 @@ export const About = () => {
         </div>
 
         {/* ── CAREER MILESTONES & CREDENTIALS ── */}
-        <div className="mb-24 sm:mb-32">
-          <div className="max-w-3xl mb-12">
-            <div className="mb-3">
-              <span className="text-[13px] sm:text-[14px] font-bold text-emerald-400 uppercase tracking-[0.2em]">
-                Career &middot; Milestones
-              </span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-[1.1]">
-              Work <span className="text-emerald-400">Experience</span>
-            </h2>
-          </div>
-
-          <div className="space-y-6">
-            {MILESTONES.map((m, i) => (
-              <div
-                key={i}
-                className="p-7 sm:p-8 rounded-2xl bg-[#0d0d0d] border border-white/[0.07] hover:border-emerald-500/30 transition-all flex flex-col md:flex-row md:items-start justify-between gap-6"
-              >
-                <div className="md:w-1/3">
-                  <span className="px-3 py-1 text-[11px] font-bold text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 rounded-full">
-                    {m.year}
-                  </span>
-                  <h3 className="text-xl font-bold text-white mt-3">{m.role}</h3>
-                  {m.companyUrl ? (
-                    <a
-                      href={m.companyUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-[13px] text-emerald-400 hover:underline mt-1 font-medium"
-                    >
-                      <span>{m.company}</span>
-                      <FiArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-                  ) : (
-                    <p className="text-[13px] text-gray-400 mt-1">{m.company}</p>
-                  )}
-                </div>
-                <div className="md:w-2/3">
-                  <p className="text-[14px] text-gray-300 leading-relaxed">{m.summary}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
+        <ExperienceTimeline
+          eyebrow="Career · Milestones"
+          includeEducation
+          standalone
+        />
 
         {/* ── FINAL HIRE ME CTA BANNER ── */}
         <div className="p-8 sm:p-12 lg:p-14 rounded-3xl bg-gradient-to-br from-[#111111] to-[#0c0c0c] border border-white/[0.08] hover:border-emerald-500/40 text-center relative overflow-hidden transition-all">
