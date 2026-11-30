@@ -19,26 +19,76 @@ import {
 // ── Work Experiences
 const EXPERIENCES = [
   {
-    role: "Full-Stack Developer",
-    company: "Oceaniek Technologies",
-    period: "2024 – Present",
-    location: "Mohali ,Chandigarh , India",
-    badge: "Core Engineering Partner",
+    role: "Full Stack Engineer",
+    company: "Nanorabbit Technology",
+    period: "Nov 2026 – Present",
+    location: "India",
+    badge: "Current Role",
     badgeType: "emerald",
     summary:
-      "Leading technical architecture, full-stack product execution, and high-availability cloud deployments across live commercial products.",
+      "Building a diverse portfolio of high-impact platforms — from interactive 3D e-commerce and maritime intelligence to stock trading, news publishing, and luxury retail.",
+    projects: [
+      {
+        name: "3D Book E-Commerce Platform",
+        tag: "E-Commerce & 3D",
+        desc: "Interactive 3D product presentation with Supabase authentication and full online purchasing flow.",
+      },
+      {
+        name: "Luxury E-Commerce (ODI Studio)",
+        url: "https://odi.studio/",
+        tag: "E-Commerce & Logistics",
+        desc: "Custom authentication, Razorpay payments, and automated Delhivery shipping logistics APIs.",
+      },
+      {
+        name: "Maritime Intelligence Platform",
+        url: "https://shiponearth.online/",
+        tag: "Live Vessel Tracking",
+        desc: "Live vessel tracking, route planning, and fleet management using Mapbox GL, real-time AIS data, and PostgreSQL.",
+      },
+      {
+        name: "Stock Trading Platform",
+        url: "https://bharatbullz.com/",
+        tag: "FinTech",
+        desc: "Exploring stocks, buying and selling shares, and managing trades with real-time market data.",
+      },
+      {
+        name: "News Publishing Platform",
+        tag: "Media & Editorial",
+        desc: "Category-wise news, editorial dashboards, content workflows, and ad management.",
+      },
+    ],
+    skills: [
+      "Next.js 15",
+      "TypeScript",
+      "Python FastAPI",
+      "Supabase",
+      "Mapbox GL",
+      "PostgreSQL",
+      "Razorpay",
+      "Delhivery APIs",
+      "AIS Data",
+    ],
+  },
+  {
+    role: "Full Stack Developer",
+    company: "Oceaniek Technology",
+    period: "Apr 2026 – Oct 2026",
+    location: "Mohali, Chandigarh, India",
+    badge: "Full-Time",
+    badgeType: "emerald",
+    summary:
+      "Developed production-grade commercial platforms including an OTT streaming service, a wellness booking marketplace, and contributed to backend services and cloud infrastructure.",
     projects: [
       {
         name: "Oceaniek Stream",
         url: "https://www.oceaniekstream.com/",
         tag: "OTT Video Streaming",
-        desc: "Commercial streaming platform with adaptive video transcoding, subscription auth, and scalable content catalog infrastructure.",
+        desc: "OTT streaming platform with adaptive video transcoding, subscription-based authentication, and scalable content catalog on AWS (S3, EC2).",
       },
       {
-        name: "ODI Studio",
-        url: "https://odi.studio/",
-        tag: "E-Commerce & Logistics",
-        desc: "Luxury e-commerce with custom auth, Razorpay payments, and automated Delhivery shipping logistics APIs.",
+        name: "The Healing Groove",
+        tag: "Wellness Booking",
+        desc: "Booking platform for a meditation and healing product with structured data management for users, sessions, and bookings.",
       },
       {
         name: "ShipOnEarth",
@@ -56,10 +106,10 @@ const EXPERIENCES = [
       "Next.js 15",
       "TypeScript",
       "Python FastAPI",
+      "AWS S3",
+      "AWS EC2",
       "Docker",
       "Node.js",
-      "Razorpay",
-      "Delhivery APIs",
       "Mapbox GL",
     ],
   },
@@ -247,7 +297,7 @@ export default function ExperiencePage() {
                 transition={{ duration: 0.6, delay: 0.2 }}
                 className="mt-6 sm:mt-7 text-[16px] sm:text-[18px] text-gray-200 leading-[1.65] max-w-xl font-normal"
               >
-                3+ years engineering production software — from high-concurrency OTT streaming platforms (Oceaniek Stream) and luxury e-commerce with automated logistics (ODI Studio), to AI video automations and multi-cloud backends.
+                3+ years engineering production software — currently at Nanorabbit Technology building 3D e-commerce, maritime intelligence, stock trading, and news platforms; previously at Oceaniek Technology (OTT streaming, wellness booking); and AI automation pipelines at Alphanumeric Ideas.
               </motion.p>
 
               {/* Action Buttons */}
@@ -302,61 +352,89 @@ export default function ExperiencePage() {
                 {/* Telemetry Points */}
                 <div className="space-y-4">
 
-                  {/* Item 1: Hospital Information System (HIS) */}
-                  <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-emerald-500/30 transition-all">
+                  {/* Item 1: ShipOnEarth */}
+                  <a
+                    href="https://shiponearth.online/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-emerald-500/30 hover:bg-white/[0.04] transition-all group/item"
+                  >
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="text-[13px] font-bold text-white flex items-center gap-2">
-                        <FiLayers className="w-4 h-4 text-emerald-400" />
-                        Hospital Information System (HIS)
+                        <FiActivity className="w-4 h-4 text-emerald-400" />
+                        ShipOnEarth
                       </span>
-                      <span className="text-[11px] font-mono text-emerald-400">Enterprise ERP</span>
+                      <span className="flex items-center gap-1 text-[11px] font-mono text-emerald-400 group-hover/item:underline">
+                        Live Platform <FiExternalLink className="w-3 h-3" />
+                      </span>
                     </div>
                     <p className="text-[12px] text-gray-300">
-                      Multi-portal healthcare platform: IPD, OPD, pathology, doctor scheduling &amp; role-based administration.
+                      Live vessel tracking, route planning &amp; fleet management with Mapbox GL and real-time AIS data.
                     </p>
-                  </div>
+                  </a>
 
-                  {/* Item 2 */}
-                  <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-emerald-500/30 transition-all">
+                  {/* Item 2: BharatBullz */}
+                  <a
+                    href="https://bharatbullz.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-emerald-500/30 hover:bg-white/[0.04] transition-all group/item"
+                  >
+                    <div className="flex items-center justify-between gap-2 mb-1">
+                      <span className="text-[13px] font-bold text-white flex items-center gap-2">
+                        <FiTrendingUp className="w-4 h-4 text-emerald-400" />
+                        BharatBullz (Stock Trading)
+                      </span>
+                      <span className="flex items-center gap-1 text-[11px] font-mono text-emerald-400 group-hover/item:underline">
+                        Live Platform <FiExternalLink className="w-3 h-3" />
+                      </span>
+                    </div>
+                    <p className="text-[12px] text-gray-300">
+                      Explore stocks, buy &amp; sell shares, and manage trades with real-time market data.
+                    </p>
+                  </a>
+
+                  {/* Item 3: ODI Studio */}
+                  <a
+                    href="https://odi.studio/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-emerald-500/30 hover:bg-white/[0.04] transition-all group/item"
+                  >
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="text-[13px] font-bold text-white flex items-center gap-2">
                         <FiCode className="w-4 h-4 text-emerald-400" />
-                        ODI Studio (E-Commerce)
+                        ODI Studio (Luxury E-Commerce)
                       </span>
-                      <span className="text-[11px] font-mono text-emerald-400">Automated</span>
+                      <span className="flex items-center gap-1 text-[11px] font-mono text-emerald-400 group-hover/item:underline">
+                        Live Platform <FiExternalLink className="w-3 h-3" />
+                      </span>
                     </div>
                     <p className="text-[12px] text-gray-300">
-                      Razorpay payments checkout &amp; real-time automated Delhivery shipping logistics APIs.
+                      Razorpay payments &amp; automated Delhivery shipping logistics APIs.
                     </p>
-                  </div>
+                  </a>
 
-                  {/* Item 3 */}
-                  <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-emerald-500/30 transition-all">
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <span className="text-[13px] font-bold text-white flex items-center gap-2">
-                        <FiCpu className="w-4 h-4 text-emerald-400" />
-                        AI Video Ad Automation
-                      </span>
-                      <span className="text-[11px] font-mono text-emerald-400">1,000+ / Day</span>
-                    </div>
-                    <p className="text-[12px] text-gray-300">
-                      High-volume programmatic video generation pipeline with Google Ads GAQL analytics.
-                    </p>
-                  </div>
-
-                  {/* Item 4 */}
-                  <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-emerald-500/30 transition-all">
+                  {/* Item 4: Oceaniek Stream */}
+                  <a
+                    href="https://www.oceaniekstream.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block p-3.5 rounded-xl bg-white/[0.02] border border-white/[0.05] hover:border-emerald-500/30 hover:bg-white/[0.04] transition-all group/item"
+                  >
                     <div className="flex items-center justify-between gap-2 mb-1">
                       <span className="text-[13px] font-bold text-white flex items-center gap-2">
                         <FiServer className="w-4 h-4 text-emerald-400" />
-                        Cloud &amp; DevOps Optimization
+                        Oceaniek Stream (OTT)
                       </span>
-                      <span className="text-[11px] font-mono text-emerald-400">-80% Overhead</span>
+                      <span className="flex items-center gap-1 text-[11px] font-mono text-emerald-400 group-hover/item:underline">
+                        Live Platform <FiExternalLink className="w-3 h-3" />
+                      </span>
                     </div>
                     <p className="text-[12px] text-gray-300">
-                      Docker containerization, GCP Cloud Run &amp; AWS microservices cost slashed by 80%.
+                      Adaptive video transcoding, subscription auth &amp; scalable content catalog on AWS.
                     </p>
-                  </div>
+                  </a>
 
                 </div>
 

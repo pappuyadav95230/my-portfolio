@@ -17,7 +17,8 @@ import {
 } from "react-icons/fi";
 
 // ── What I Offer to Businesses (Solo Agency Model)
-const AGENCY_SERVICES = [
+type AgencyService = { icon: React.ReactNode; title: string; subtitle: string; desc: string; deliverables: string[] };
+const AGENCY_SERVICES: AgencyService[] = [
   {
     icon: <FiCode className="w-6 h-6 text-emerald-400" />,
     title: "Custom Web & SaaS Development",
@@ -49,7 +50,8 @@ const AGENCY_SERVICES = [
 ];
 
 // ── Why Hire Me Over an Agency
-const AGENCY_ADVANTAGES = [
+type AgencyAdvantage = { title: string; desc: string };
+const AGENCY_ADVANTAGES: AgencyAdvantage[] = [
   {
     title: "Direct Access — No Middlemen",
     desc: "In big agencies, your project gets passed to junior interns while account managers give excuses. With me, you work directly with the senior engineer building your product.",
@@ -69,15 +71,22 @@ const AGENCY_ADVANTAGES = [
 ];
 
 // ── Milestones Timeline
-const MILESTONES = [
+type Milestone = { year: string; role: string; company: string; summary: string };
+const MILESTONES: Milestone[] = [
   {
-    year: "2024 – Present",
-    role: "Full-Stack Developer",
-    company: "Oceaniek Technologies",
-    summary: "Architecting & managing client platforms including Oceaniek Stream (oceaniekstream.com), luxury e-commerce (ODI Studio with Delhivery logistics), live maritime tracking (ShipOnEarth with Mapbox GL), and hospital ERP software (HIS).",
+    year: "Nov 2026 – Present",
+    role: "Full Stack Engineer",
+    company: "Nanorabbit Technology",
+    summary: "Building a 3D book e-commerce platform (Supabase auth), a luxury e-commerce with Razorpay & Delhivery logistics, a maritime intelligence platform with Mapbox GL & live AIS data, a stock trading platform, and a news publishing platform with editorial dashboards.",
   },
   {
-    year: "2024 – 2026",
+    year: "Apr 2026 – Oct 2026",
+    role: "Full Stack Developer",
+    company: "Oceaniek Technology",
+    summary: "Developed an OTT streaming platform with adaptive video transcoding on AWS (S3, EC2), built a meditation & healing booking platform, and contributed to backend services, third-party API integrations, and production infrastructure.",
+  },
+  {
+    year: "Jan 2024 – Mar 2026",
     role: "Full Stack Developer",
     company: "Alphanumeric Ideas Pvt. Ltd.",
     summary: "Shipped 8 production releases. Built AI video automation processing 1,000+ daily ads, GAQL analytics dashboards for Google Ads, and cut cloud costs by 80% for 900+ daily lead platform.",
@@ -122,7 +131,7 @@ export const About = () => {
             </h1>
 
             <p className="mt-5 text-[16px] sm:text-[17px] text-gray-300 leading-relaxed max-w-xl font-normal">
-              Full-Stack Developer managing end-to-end web applications, DevOps &amp; cloud deployments, and custom AI automations for businesses and startups.
+              Python, Generative AI, and Full Stack Engineer with 3+ years of experience building SaaS platforms, e-commerce systems, OTT streaming platforms, and LLM-integrated automation pipelines. Proficient in Python, FastAPI, React.js, Next.js, PostgreSQL, GCP, and AWS.
             </p>
 
             {/* Quick Stats Grid */}
@@ -208,7 +217,7 @@ export const About = () => {
               <span className="text-emerald-400 font-medium"> building your custom web application, deploying it on high-speed AWS/GCP servers, automating workflows with AI, and driving qualified traffic with video ad campaigns</span>.
             </p>
             <p className="mt-3 text-[14px] text-gray-400 leading-relaxed">
-              Based in India and serving clients worldwide, I bring 3+ years of production engineering experience shipping commercial systems handling thousands of live users and transactions.
+              Based in India and serving clients worldwide, I bring 3+ years of production engineering experience as a Python, Generative AI, and Full Stack Engineer — shipping commercial systems across SaaS platforms, e-commerce, OTT streaming, and LLM-integrated automation pipelines.
             </p>
           </div>
         </div>

@@ -15,16 +15,27 @@ import {
 // ── Work Experience
 const EXPERIENCES = [
   {
-    title: "Full-Stack Developer",
-    company: "Oceaniek Technologies",
-    period: "Apr 2026 – Present",
+    title: "Full Stack Engineer",
+    company: "Nanorabbit Technology",
+    period: "Nov 2026 – Present",
     type: "Full-Time",
     points: [
-      "Architected, developed & managed Oceaniek Stream (oceaniekstream.com) — live OTT streaming platform with video content delivery, subscriber authentication, content catalog management, and high-concurrency streaming pipelines.",
-      "Architected & shipped ODI Studio (odi.studio) — full-stack e-commerce with custom auth, Razorpay payments, Delhivery logistics APIs, and live shipment tracking.",
-      "Engineered ShipOnEarth (shiponearth.online) — real-time maritime vessel tracking platform with Mapbox GL geospatial mapping, live AIS telemetry, and vessel intelligence.",
-      "Built The Healing Groove (thehealinggroove.com) — multi-tenant meditation & wellness marketplace featuring center listings, real-time communication, scheduling, and payment gateways.",
-      "Developed an Enterprise Hospital Information System (HIS) — complete healthcare digitalization covering Patient registration, IPD, OPD, Emergency, Pathology labs, Pharmacy inventory, and Doctor/Receptionist role dashboards.",
+      "Building a 3D book e-commerce platform with interactive product presentation, custom authentication (Supabase), and online purchasing.",
+      "Developed a luxury e-commerce platform with custom authentication, Razorpay payments, and automated Delhivery shipping logistics APIs.",
+      "Developed a maritime intelligence platform with live vessel tracking, route planning, and fleet management using Mapbox GL, real-time AIS data, and PostgreSQL.",
+      "Building a stock trading platform for exploring stocks, buying and selling shares, and managing trades.",
+      "Building a news publishing platform with category-wise news, editorial dashboards, content workflows, and ad management.",
+    ],
+  },
+  {
+    title: "Full Stack Developer",
+    company: "Oceaniek Technology",
+    period: "Apr 2026 – Oct 2026",
+    type: "Full-Time",
+    points: [
+      "Developed an OTT streaming platform with adaptive video transcoding, subscription-based authentication, and scalable content catalog on AWS (S3, EC2).",
+      "Built a booking platform for a meditation and healing software product, with structured data management for users, sessions, and bookings.",
+      "Contributed to backend services, third-party API integrations, and production infrastructure.",
     ],
   },
   {
@@ -168,7 +179,7 @@ export const HomeContent = () => {
               </h2>
             </div>
             <p className="text-[16px] sm:text-[17px] text-gray-200 max-w-lg leading-relaxed font-normal">
-              3+ years engineering production SaaS products, e-commerce architectures, OTT streaming platforms, and AI automations.
+              Python, Generative AI, and Full Stack Engineer with 3+ years of experience building SaaS platforms, e-commerce systems, OTT streaming platforms, and LLM-integrated automation pipelines. Proficient in Python, FastAPI, React.js, Next.js, PostgreSQL, GCP, and AWS.
             </p>
           </motion.div>
 
