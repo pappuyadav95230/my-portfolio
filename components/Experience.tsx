@@ -1,5 +1,4 @@
 "use client";
-import { WorkTogether } from "@/components/WorkTogether";
 import { motion } from "framer-motion";
 import { FaBriefcase, FaGraduationCap, FaCertificate, FaTrophy, FaUsers } from "react-icons/fa";
 
@@ -119,14 +118,14 @@ const Experience = () => {
               rotate: [0, 360],
             }}
             transition={{
-              duration: Math.random() * 20 + 10,
+              duration: 10 + ((i * 7) % 20),
               repeat: Infinity,
               ease: "linear",
             }}
             className="absolute w-2 h-2 bg-blue-400 rounded-full"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${(i * 23) % 100}%`,
+              top: `${(i * 37) % 100}%`,
             }}
           />
         ))}

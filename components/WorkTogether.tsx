@@ -1,5 +1,4 @@
 'use client'
-import { useState, useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { FiCalendar, FiPhoneCall, FiMail } from 'react-icons/fi'
 
@@ -26,7 +25,7 @@ export const WorkTogether = () => {
           transition={{ delay: 0.1 }}
           viewport={{ once: true }}
         >
-          Let's Build Something Amazing Together
+          Let&apos;s Build Something Amazing Together
         </motion.h3>
 
         <motion.p
@@ -36,8 +35,8 @@ export const WorkTogether = () => {
           transition={{ delay: 0.2 }}
           viewport={{ once: true }}
         >
-          Whether you're launching a startup, revamping an existing product, or need a 
-          powerful digital presence — I'll help transform your vision into reality with 
+          Whether you&apos;re launching a startup, revamping an existing product, or need a 
+          powerful digital presence — I&apos;ll help transform your vision into reality with 
           clean, efficient, and scalable solutions.
         </motion.p>
 

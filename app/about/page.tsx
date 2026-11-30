@@ -9,10 +9,7 @@ import {
   FiCode,
   FiCpu,
   FiVideo,
-  FiTrendingUp,
-  FiShield,
   FiGlobe,
-  FiZap,
   FiPhone,
 } from "react-icons/fi";
 
@@ -71,30 +68,31 @@ const AGENCY_ADVANTAGES: AgencyAdvantage[] = [
 ];
 
 // ── Milestones Timeline
-type Milestone = { year: string; role: string; company: string; summary: string };
+type Milestone = { year: string; role: string; company: string; companyUrl?: string; summary: string };
 const MILESTONES: Milestone[] = [
   {
     year: "Nov 2026 – Present",
     role: "Full Stack Engineer",
     company: "Nanorabbit Technology",
-    summary: "Building a 3D book e-commerce platform (Supabase auth), a luxury e-commerce with Razorpay & Delhivery logistics, a maritime intelligence platform with Mapbox GL & live AIS data, a stock trading platform, and a news publishing platform with editorial dashboards.",
+    companyUrl: "https://nanorabbit.in/",
+    summary: "Building a 3D book e-commerce platform (Supabase auth), luxury e-commerce (ODI Studio with Razorpay & Delhivery logistics), maritime intelligence (ShipOnEarth with Mapbox GL & live AIS data), stock trading (BharatBullz), and a news publishing platform with editorial dashboards.",
   },
   {
     year: "Apr 2026 – Oct 2026",
     role: "Full Stack Developer",
     company: "Oceaniek Technology",
-    summary: "Developed an OTT streaming platform with adaptive video transcoding on AWS (S3, EC2), built a meditation & healing booking platform, and contributed to backend services, third-party API integrations, and production infrastructure.",
+    summary: "Developed an OTT streaming platform (Oceaniek Stream) with adaptive video transcoding on AWS (S3, EC2), built a meditation & healing booking platform (The Healing Groove), and contributed to backend services, third-party API integrations, and production infrastructure.",
   },
   {
-    year: "Jan 2024 – Mar 2026",
+    year: "Sep 2023 – Mar 2026",
     role: "Full Stack Developer",
     company: "Alphanumeric Ideas Pvt. Ltd.",
-    summary: "Shipped 8 production releases. Built AI video automation processing 1,000+ daily ads, GAQL analytics dashboards for Google Ads, and cut cloud costs by 80% for 900+ daily lead platform.",
+    summary: "Grew from Web Developer Intern to Full Stack Developer. Shipped 8 production releases (60% task success uplift), built AI video automation (100+ daily requests, Ollama), GAQL Google Ads analytics dashboards, Shopify Admin API automation, and cut cloud costs by 80% for a 350+ daily lead platform.",
   },
   {
-    year: "2020 – 2024",
+    year: "July 2020 – May 2024",
     role: "B.Tech in Computer Science & Engineering",
-    company: "SBS State Technical Campus (CGPA: 8.01)",
+    company: "Shaheed Bhagat Singh State Technical Campus (CGPA: 7.84)",
     summary: "Strong computer science fundamentals, data structures, algorithms, and distributed systems architecture.",
   },
 ];
@@ -319,7 +317,19 @@ export const About = () => {
                     {m.year}
                   </span>
                   <h3 className="text-xl font-bold text-white mt-3">{m.role}</h3>
-                  <p className="text-[13px] text-gray-400 mt-1">{m.company}</p>
+                  {m.companyUrl ? (
+                    <a
+                      href={m.companyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-[13px] text-emerald-400 hover:underline mt-1 font-medium"
+                    >
+                      <span>{m.company}</span>
+                      <FiArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  ) : (
+                    <p className="text-[13px] text-gray-400 mt-1">{m.company}</p>
+                  )}
                 </div>
                 <div className="md:w-2/3">
                   <p className="text-[14px] text-gray-300 leading-relaxed">{m.summary}</p>

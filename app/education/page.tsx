@@ -53,7 +53,7 @@ const EducationSection = () => {
       degree: "B.Tech in Computer Science and Engineering",
       institution: "Shaheed Bhagat Singh State Technical Campus",
       period: "July 2020 – May 2024",
-      score: "CGPA: 8.01",
+      score: "CGPA: 7.84",
       icon: <FaGraduationCap className="text-blue-400" />,
     },
     {
@@ -127,14 +127,14 @@ const EducationSection = () => {
               rotate: [0, 360],
             }}
             transition={{
-              duration: Math.random() * 20 + 10,
+              duration: 10 + ((i * 7) % 20),
               repeat: Infinity,
               ease: "linear",
             }}
             className="absolute w-2 h-2 bg-blue-400 rounded-full"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
+              left: `${(i * 23) % 100}%`,
+              top: `${(i * 37) % 100}%`,
             }}
           />
         ))}

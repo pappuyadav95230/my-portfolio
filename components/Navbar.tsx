@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { FiMenu, FiX } from "react-icons/fi";
@@ -37,11 +38,8 @@ const Navbar = () => {
       }
     };
 
-    // Check initial position on mount
-    if (window.scrollY > 25) {
-      isScrolledRef.current = true;
-      setScrolled(true);
-    }
+    // Check initial position on mount via rAF callback
+    onScroll();
 
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -63,9 +61,12 @@ const Navbar = () => {
 
           {/* Logo */}
           <Link href="/" className="flex-shrink-0">
-            <img
+            <Image
               src="/Pappuway.png"
               alt="Pappu Way"
+              width={180}
+              height={54}
+              priority
               className="h-[54px] w-auto object-contain opacity-95 hover:opacity-100 transition-opacity"
             />
           </Link>
@@ -127,9 +128,12 @@ const Navbar = () => {
           }`}
         >
           <Link href="/" onClick={close} className="flex-shrink-0">
-            <img
+            <Image
               src="/Pappuway.png"
               alt="Pappu Way"
+              width={144}
+              height={48}
+              priority
               className="h-10 sm:h-12 w-auto object-contain opacity-95"
             />
           </Link>

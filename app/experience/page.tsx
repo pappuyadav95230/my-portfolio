@@ -7,8 +7,6 @@ import {
   FiExternalLink,
   FiCalendar,
   FiMapPin,
-  FiLayers,
-  FiCpu,
   FiServer,
   FiCode,
   FiActivity,
@@ -17,10 +15,25 @@ import {
 } from "react-icons/fi";
 
 // ── Work Experiences
-const EXPERIENCES = [
+interface ExperienceRole {
+  role: string;
+  company: string;
+  companyUrl?: string;
+  period: string;
+  location: string;
+  badge: string;
+  badgeType: string;
+  summary: string;
+  projects?: { name: string; url?: string; tag: string; desc: string }[];
+  points?: string[];
+  skills: string[];
+}
+
+const EXPERIENCES: ExperienceRole[] = [
   {
     role: "Full Stack Engineer",
     company: "Nanorabbit Technology",
+    companyUrl: "https://nanorabbit.in/",
     period: "Nov 2026 – Present",
     location: "India",
     badge: "Current Role",
@@ -31,7 +44,7 @@ const EXPERIENCES = [
       {
         name: "3D Book E-Commerce Platform",
         tag: "E-Commerce & 3D",
-        desc: "Interactive 3D product presentation with Supabase authentication and full online purchasing flow.",
+        desc: "Interactive 3D product presentation with custom Supabase authentication and full online purchasing flow.",
       },
       {
         name: "Luxury E-Commerce (ODI Studio)",
@@ -40,13 +53,13 @@ const EXPERIENCES = [
         desc: "Custom authentication, Razorpay payments, and automated Delhivery shipping logistics APIs.",
       },
       {
-        name: "Maritime Intelligence Platform",
+        name: "Maritime Intelligence Platform (ShipOnEarth)",
         url: "https://shiponearth.online/",
         tag: "Live Vessel Tracking",
         desc: "Live vessel tracking, route planning, and fleet management using Mapbox GL, real-time AIS data, and PostgreSQL.",
       },
       {
-        name: "Stock Trading Platform",
+        name: "Stock Trading Platform (BharatBullz)",
         url: "https://bharatbullz.com/",
         tag: "FinTech",
         desc: "Exploring stocks, buying and selling shares, and managing trades with real-time market data.",
@@ -77,7 +90,7 @@ const EXPERIENCES = [
     badge: "Full-Time",
     badgeType: "emerald",
     summary:
-      "Developed production-grade commercial platforms including an OTT streaming service, a wellness booking marketplace, and contributed to backend services and cloud infrastructure.",
+      "Developed production-grade commercial platforms including an OTT streaming service, a meditation & healing booking platform, and backend cloud infrastructure.",
     projects: [
       {
         name: "Oceaniek Stream",
@@ -87,19 +100,19 @@ const EXPERIENCES = [
       },
       {
         name: "The Healing Groove",
+        url: "https://thehealinggroove.com/",
         tag: "Wellness Booking",
-        desc: "Booking platform for a meditation and healing product with structured data management for users, sessions, and bookings.",
-      },
-      {
-        name: "ShipOnEarth",
-        url: "https://shiponearth.online/",
-        tag: "Maritime Telemetry",
-        desc: "Live maritime vessel intelligence platform with Mapbox GL, real-time AIS telemetry, and fleet search engine.",
+        desc: "Booking platform for a meditation and healing software product with structured data management for users, sessions, and bookings.",
       },
       {
         name: "Hospital Information System (HIS)",
         tag: "Healthcare ERP",
         desc: "Enterprise hospital management software with full IPD, OPD, pathology, and administrative role portals.",
+      },
+      {
+        name: "Backend & Production Infrastructure",
+        tag: "Cloud & APIs",
+        desc: "Contributed to core backend services, third-party API integrations, and scalable production cloud infrastructure.",
       },
     ],
     skills: [
@@ -110,30 +123,32 @@ const EXPERIENCES = [
       "AWS EC2",
       "Docker",
       "Node.js",
-      "Mapbox GL",
+      "PostgreSQL",
     ],
   },
   {
-    role: "Full-Stack Developer",
+    role: "Full Stack Developer",
     company: "Alphanumeric Ideas Pvt. Ltd.",
-    period: "Jan 2024 – 2026",
+    period: "Jan 2024 – Mar 2026",
     location: "Ludhiana, India",
     badge: "8+ Commercial Releases",
     badgeType: "emerald",
     summary:
-      "Delivered production web platforms, AI ad creative automations, and multi-cloud analytics infrastructure under strict performance budgets.",
+      "Delivered production web platforms, LLM-integrated ad automations, and multi-cloud analytics infrastructure — achieving 80% cost reduction and 70% faster deployments.",
     points: [
-      "Engineered full-stack features using Next.js, React, TypeScript, and high-performance Python FastAPI backends.",
-      "Architected an automated AI video rendering pipeline generating 1,000+ daily creatives for Facebook & Instagram Ads.",
-      "Built high-concurrency GAQL analytics pipelines integrating the Google Ads API to surface real-time video ad telemetry.",
-      "Optimized cloud resource allocation, containerized services with Docker, and slashed operating overhead by up to 80%.",
+      "Built a GAQL-based video campaign analytics dashboard (Google Ads API, React.js, FastAPI); shipped 8 production releases (Next.js + FastAPI), improving task success rate by 60%.",
+      "Developed an AI-powered video automation platform handling 100+ daily requests with multi-channel ad workflows and integrated local Ollama LLM inference.",
+      "Architected a Packers & Movers platform managing 350+ daily leads pan-India with Gemini AI automating page generation — cutting infrastructure costs by 80% and accelerating deployments by 70%.",
+      "Built a Shopify Admin API automation layer (collections, product metadata, metafield filters) and a Google Ads intelligence tool using GAQL and LLM inference to optimise live campaigns.",
+      "Managed Google Ads campaigns and built SEO, Google review, and campaign automation workflows.",
     ],
     skills: [
       "Next.js",
       "Python FastAPI",
-      "AI Video Automation",
+      "Gemini AI",
+      "Ollama",
       "Google Ads GAQL",
-      "Docker",
+      "Shopify Admin API",
       "PostgreSQL",
       "Cloud Run",
     ],
@@ -176,8 +191,8 @@ const EDUCATION = [
   {
     degree: "B.Tech in Computer Science & Engineering",
     institution: "Shaheed Bhagat Singh State Technical Campus",
-    period: "2020 – 2024",
-    grade: "CGPA: 8.01 / 10",
+    period: "July 2020 – May 2024",
+    grade: "CGPA: 7.84 / 10",
     summary:
       "Deep foundation in Data Structures, Algorithms, Database Management Systems, Distributed Systems, Computer Networks, and Cloud Computing.",
   },
@@ -559,9 +574,21 @@ export default function ExperiencePage() {
                           {exp.badge}
                         </span>
                       </div>
-                      <p className="text-[17px] sm:text-[18px] font-bold text-emerald-400">
-                        {exp.company}
-                      </p>
+                      {exp.companyUrl ? (
+                        <a
+                          href={exp.companyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 text-[17px] sm:text-[18px] font-bold text-emerald-400 hover:underline"
+                        >
+                          <span>{exp.company}</span>
+                          <FiExternalLink className="w-4 h-4" />
+                        </a>
+                      ) : (
+                        <p className="text-[17px] sm:text-[18px] font-bold text-emerald-400">
+                          {exp.company}
+                        </p>
+                      )}
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 text-[13px] sm:text-[14px] text-gray-300 font-medium">

@@ -13,10 +13,20 @@ import {
 } from "react-icons/fi";
 
 // ── Work Experience
-const EXPERIENCES = [
+interface ExperienceItem {
+  title: string;
+  company: string;
+  companyUrl?: string;
+  period: string;
+  type: string;
+  points: string[];
+}
+
+const EXPERIENCES: ExperienceItem[] = [
   {
     title: "Full Stack Engineer",
     company: "Nanorabbit Technology",
+    companyUrl: "https://nanorabbit.in/",
     period: "Nov 2026 – Present",
     type: "Full-Time",
     points: [
@@ -44,12 +54,11 @@ const EXPERIENCES = [
     period: "Jan 2024 – Mar 2026",
     type: "Full-Time",
     points: [
-      "Shipped full-stack features across 8 production releases utilizing Next.js, TypeScript, and Python FastAPI.",
-      "Architected an AI-powered logistics platform managing 900+ daily leads with Gemini AI — slashing infra costs by 80% and deployment time by 70%.",
-      "Engineered an automated video & creative ad platform serving 1,000+ daily requests across Facebook and Instagram campaign pipelines.",
-      "Built multi-query GAQL analytics dashboards using Google Ads API with reusable React component libraries.",
-      "Deployed containerized backends onto GCP Cloud Run and integrated Ollama for private, on-premise LLM inference and task adaptation.",
-      "Engineered Shopify Admin API automation for dynamic collection provisioning, product metadata sync, and metafield filters.",
+      "Built a GAQL-based video campaign analytics dashboard (Google Ads API, React.js, FastAPI); shipped 8 production releases (Next.js + FastAPI), improving task success rate by 60%.",
+      "Developed an AI-powered video automation platform handling 100+ daily requests with multi-channel ad workflows and integrated local Ollama LLM inference.",
+      "Architected a Packers & Movers platform managing 350+ daily leads pan-India with Gemini AI automating page generation — cutting infrastructure costs by 80% and accelerating deployments by 70%.",
+      "Built a Shopify Admin API automation layer (collections, product metadata, metafield filters) and a Google Ads intelligence tool using GAQL and LLM inference to optimise live campaigns.",
+      "Managed Google Ads campaigns and built SEO, Google review, and campaign automation workflows.",
     ],
   },
   {
@@ -211,9 +220,21 @@ export const HomeContent = () => {
                         <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                           {exp.title}
                         </h3>
-                        <p className="text-[15px] sm:text-[16px] text-emerald-400 font-semibold mt-0.5">
-                          {exp.company}
-                        </p>
+                        {exp.companyUrl ? (
+                          <a
+                            href={exp.companyUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1.5 text-[15px] sm:text-[16px] text-emerald-400 font-semibold mt-0.5 hover:underline"
+                          >
+                            <span>{exp.company}</span>
+                            <FiArrowUpRight className="w-4 h-4" />
+                          </a>
+                        ) : (
+                          <p className="text-[15px] sm:text-[16px] text-emerald-400 font-semibold mt-0.5">
+                            {exp.company}
+                          </p>
+                        )}
                       </div>
                       <div className="flex flex-wrap items-center gap-2.5 shrink-0">
                         <span className="px-3 py-1 text-[11px] font-bold text-gray-200 bg-white/[0.06] border border-white/[0.1] rounded-md uppercase tracking-wider">

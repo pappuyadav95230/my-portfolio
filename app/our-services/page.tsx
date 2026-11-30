@@ -9,7 +9,6 @@ import {
   FiTrendingUp,
   FiCheckCircle,
   FiArrowUpRight,
-  FiPhone,
 } from "react-icons/fi";
 
 const SERVICES_CATALOG = [

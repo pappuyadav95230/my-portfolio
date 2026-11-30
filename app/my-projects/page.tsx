@@ -5,18 +5,11 @@ import Link from "next/link";
 import {
   FiArrowUpRight,
   FiGithub,
-  FiExternalLink,
   FiLayers,
   FiCpu,
   FiCloud,
   FiGlobe,
   FiCheckCircle,
-  FiCode,
-  FiServer,
-  FiDatabase,
-  FiShield,
-  FiActivity,
-  FiBox,
   FiTrendingUp,
 } from "react-icons/fi";
 import {
@@ -101,26 +94,117 @@ const PROJECTS: Project[] = [
     ],
   },
   {
+    title: "PopMyFlix — AI Video Ads Automation SaaS",
+    tagline: "End-to-End Multi-Channel Video Ad Campaign Automation",
+    description:
+      "End-to-end SaaS version of the video ads automation platform: automates video ad campaigns across Google Ads, YouTube, Instagram, and Facebook. AI analyses each video to recommend target locations and audiences, complete with live payments and real-time analytics.",
+    category: "Full-Stack SaaS",
+    secondaryCategory: "AI & Machine Learning",
+    categoryLabel: "AI Video Ads SaaS",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "Google Ads API",
+      "Meta Ads API",
+      "Firebase",
+      "GSAP",
+      "Framer Motion",
+    ],
+    link: "#",
+    badge: "SaaS Product",
+    highlights: [
+      "AI video analysis to recommend target locations & high-converting audiences",
+      "Automated campaign deployment across Google Ads, YouTube, Instagram & Facebook",
+    ],
+  },
+  {
+    title: "Product Ads Automation Platform",
+    tagline: "AI-Powered Marketing SaaS for Google Search & Meta",
+    description:
+      "Turns a product listing into live Google Search and Meta (Instagram & Facebook) campaigns through one automated workflow, replacing manual campaign setup with a unified dashboard to manage and track performance via GAQL analytics.",
+    category: "AI & Machine Learning",
+    secondaryCategory: "Full-Stack SaaS",
+    categoryLabel: "Marketing Automation SaaS",
+    technologies: [
+      "Python",
+      "FastAPI",
+      "Next.js",
+      "Google Ads API (GAQL)",
+      "Meta Ads API",
+    ],
+    link: "#",
+    badge: "AI Marketing SaaS",
+    highlights: [
+      "Single automated workflow converting product listings into live Search & Meta ads",
+      "Unified campaign management & real-time GAQL performance analytics",
+    ],
+  },
+  {
+    title: "3D Book E-Commerce Platform",
+    tagline: "Interactive 3D Product Presentation & Online Store",
+    description:
+      "Building an interactive 3D book e-commerce platform featuring real-time 3D product presentation, custom authentication powered by Supabase, and a complete online purchasing experience.",
+    category: "Full-Stack SaaS",
+    categoryLabel: "3D E-Commerce",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "3D Interactive UI",
+      "Supabase",
+      "Tailwind CSS",
+    ],
+    link: "#",
+    badge: "Building @ Nanorabbit",
+    highlights: [
+      "Interactive 3D book preview & product presentation",
+      "Custom Supabase authentication & end-to-end online checkout",
+    ],
+  },
+  {
+    title: "News Publishing Platform",
+    tagline: "Editorial Workflows, Category News & Ad Management",
+    description:
+      "Building a full-stack news publishing platform with category-wise news feeds, editorial dashboards, structured content approval workflows, and integrated ad management.",
+    category: "Full-Stack SaaS",
+    secondaryCategory: "Enterprise Systems",
+    categoryLabel: "Media & Editorial CMS",
+    technologies: [
+      "Next.js",
+      "TypeScript",
+      "FastAPI",
+      "PostgreSQL",
+      "Editorial CMS",
+    ],
+    link: "#",
+    badge: "Building @ Nanorabbit",
+    highlights: [
+      "Category-wise news delivery & multi-stage editorial workflows",
+      "Integrated ad management & editorial analytics dashboard",
+    ],
+  },
+  {
     title: "CloudLens — Cloud Cost Intelligence",
     tagline: "Multi-Cloud FinOps & Granular Spend Monitoring on AWS & GCP",
     description:
-      "Enterprise cloud cost management platform connecting AWS & GCP accounts to monitor granular spend across EC2, Amplify, Cloud Run, and Storage per project/service with real-time budget forecasting and optimization.",
+      "SaaS product connecting GCP & AWS accounts to visualise per-project cloud spend in real time across EC2, Amplify, Cloud Run, and Storage, with AI-driven recommendations to eliminate idle resource waste across 500+ engineering teams.",
     category: "Cloud & FinOps",
     secondaryCategory: "FinTech & Trading",
     categoryLabel: "AWS & GCP FinOps",
     technologies: [
-      "AWS API",
-      "GCP Cloud Run",
       "Next.js",
-      "BigQuery",
+      "Tailwind CSS",
+      "GSAP",
+      "Supabase",
       "Firebase",
-      "Analytics",
+      "Google Cloud Spanner",
+      "AWS & GCP APIs",
     ],
     link: "https://cloudlens-2d4d1.web.app/",
     badge: "Live FinOps Platform",
     highlights: [
-      "Multi-account AWS & GCP spending telemetry aggregation",
-      "Project-level attribution for EC2, Amplify & serverless workloads",
+      "Real-time per-project cloud spend visualisation across AWS & GCP",
+      "AI-driven recommendations eliminating idle resource waste for 500+ teams",
     ],
   },
   {
@@ -592,7 +676,7 @@ export default function ProjectsPage() {
                     </Link>
                   ) : (
                     <span className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/[0.03] border border-white/[0.08] text-[12px] text-gray-400 font-medium">
-                      Enterprise Internal Deployment
+                      {project.badge}
                     </span>
                   )}
 

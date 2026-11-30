@@ -10,7 +10,6 @@ import {
   FiDatabase,
   FiLayers,
   FiArrowUpRight,
-  FiFileText,
 } from "react-icons/fi";
 
 // ── Technical Capabilities / Services

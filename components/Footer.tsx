@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   FiArrowUp,
   FiArrowUpRight,
@@ -129,9 +130,11 @@ const Footer = () => {
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
               <Link href="/" className="inline-block mb-5">
-                <img
+                <Image
                   src="/Pappuway.png"
                   alt="Pappu Way"
+                  width={192}
+                  height={64}
                   className="h-16 w-auto object-contain"
                 />
               </Link>

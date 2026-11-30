@@ -11,9 +11,6 @@ import {
   FiClock,
   FiShield,
   FiCode,
-  FiSend,
-  FiMessageSquare,
-  FiCalendar,
 } from "react-icons/fi";
 import { FaWhatsapp, FaLinkedinIn, FaGithub } from "react-icons/fa";
 
